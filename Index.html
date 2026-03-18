@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python × AI Career Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --bg3: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --accent: #7c6af7;
+    --accent2: #f7b26a;
+    --accent3: #6af7c4;
+    --accent4: #f76a8a;
+    --py: #3b9df8;
+    --ai: #a78bfa;
+    --anthropic: #f97316;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID NOISE BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* AMBIENT GLOWS */
+  .glow-1 {
+    position: fixed; top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .glow-2 {
+    position: fixed; bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(247,178,106,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase;
+    border: 1px solid rgba(124,106,247,0.3);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .eyebrow::before { content: '◈'; font-size: 10px; }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  h1 .py { color: var(--py); }
+  h1 .x { color: var(--muted); font-weight: 400; }
+  h1 .ai { color: var(--ai); }
+
+  .subtitle {
+    font-size: 17px; color: var(--muted);
+    max-width: 560px; margin: 0 auto 40px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .header-stats {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .stat {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
+    margin: 48px auto 56px; padding: 0 24px;
+    max-width: 900px; position: relative; z-index: 1;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .tab {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    padding: 8px 18px; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+  }
+  .tab:hover { border-color: rgba(255,255,255,0.15); color: var(--text); background: var(--bg2); }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* SECTION */
+  .section { margin-bottom: 72px; animation: fadeUp 0.5s ease both; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 22px;
+    font-weight: 700; letter-spacing: -0.02em;
+  }
+  .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* PHASE TIMELINE */
+  .phases { display: flex; flex-direction: column; gap: 2px; }
+  .phase {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .phase:hover { border-color: rgba(255,255,255,0.12); }
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; cursor: pointer;
+    user-select: none;
+  }
+  .phase-num {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); min-width: 20px;
+  }
+  .phase-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .phase-name {
+    font-family: 'Syne', sans-serif; font-size: 16px;
+    font-weight: 600; flex: 1;
+  }
+  .phase-duration {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); padding: 4px 10px;
+    border: 1px solid var(--border); border-radius: 100px;
+  }
+  .phase-chevron {
+    color: var(--muted); transition: transform 0.3s; font-size: 12px;
+  }
+  .phase.open .phase-chevron { transform: rotate(180deg); }
+  .phase-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+  }
+  .phase.open .phase-body { max-height: 1200px; }
+  .phase-content { padding: 0 24px 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px; margin-bottom: 16px;
+  }
+  .topic-tag {
+    font-size: 13px; padding: 8px 12px; border-radius: 8px;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.15s;
+  }
+  .topic-tag:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-1px); }
+  .topic-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .resources-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  }
+  .resource-chip {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    padding: 5px 12px; border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted); text-decoration: none;
+    transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .resource-chip:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .resource-chip.free { border-color: rgba(106,247,196,0.3); color: var(--accent3); }
+  .resource-chip.paid { border-color: rgba(247,106,138,0.3); color: var(--accent4); }
+
+  /* ANTHROPIC COURSES */
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .course-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .course-card:hover { border-color: rgba(255,255,255,0.14); transform: translateY(-2px); }
+  .course-card.featured { border-color: rgba(249,115,22,0.4); }
+  .course-card.featured::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--anthropic), transparent);
+  }
+  .featured-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    padding: 3px 10px; border-radius: 100px;
+    background: rgba(249,115,22,0.15); color: var(--anthropic);
+    border: 1px solid rgba(249,115,22,0.3);
+    margin-bottom: 12px;
+  }
+  .course-icon { font-size: 24px; margin-bottom: 10px; }
+  .course-name {
+    font-family: 'Syne', sans-serif; font-size: 15px;
+    font-weight: 600; margin-bottom: 8px; line-height: 1.3;
+  }
+  .course-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+  .course-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    padding: 3px 9px; border-radius: 100px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .badge.green { border-color: rgba(106,247,196,0.3); color: var(--accent3); }
+  .badge.purple { border-color: rgba(167,139,250,0.3); color: var(--ai); }
+  .badge.orange { border-color: rgba(249,115,22,0.3); color: var(--anthropic); }
+
+  /* SKILLS MATRIX */
+  .skills-matrix { display: flex; flex-direction: column; gap: 12px; }
+  .skill-row {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+    transition: border-color 0.2s;
+  }
+  .skill-row:hover { border-color: rgba(255,255,255,0.12); }
+  .skill-name { font-size: 13px; min-width: 160px; }
+  .skill-bar-bg {
+    flex: 1; height: 6px; border-radius: 3px;
+    background: var(--bg3); overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .skill-level {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); min-width: 80px; text-align: right;
+  }
+
+  /* JOBS SECTION */
+  .jobs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .job-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; transition: all 0.2s;
+  }
+  .job-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-1px); }
+  .job-title {
+    font-family: 'Syne', sans-serif; font-size: 15px;
+    font-weight: 600; margin-bottom: 6px;
+  }
+  .job-salary {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--accent3); margin-bottom: 10px;
+  }
+  .job-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .job-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 6px;
+    background: var(--bg3); color: var(--muted); border: 1px solid var(--border);
+  }
+
+  /* TIMELINE CONNECTOR */
+  .timeline-connector {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 8px 0; color: var(--muted);
+    font-family: 'DM Mono', monospace; font-size: 11px;
+  }
+  .connector-line { flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+
+  /* PROGRESS TRACKER */
+  .progress-tracker {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 56px;
+    position: relative; z-index: 1;
+  }
+  .progress-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+  }
+  .progress-title {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600;
+  }
+  .total-progress {
+    font-family: 'DM Mono', monospace; font-size: 13px;
+    color: var(--accent);
+  }
+  .phases-progress {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .prog-item {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .prog-label { font-size: 12px; color: var(--muted); }
+  .prog-bar-bg {
+    height: 4px; border-radius: 2px; background: var(--bg3); overflow: hidden;
+  }
+  .prog-bar-fill { height: 100%; border-radius: 2px; }
+  .prog-pct { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px; text-align: center;
+    position: relative; z-index: 1;
+  }
+  .footer-text {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 0.05em;
+  }
+  .footer-text a { color: var(--accent); text-decoration: none; }
+  .footer-text a:hover { text-decoration: underline; }
+
+  /* PANEL VISIBILITY */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes barGrow {
+    from { width: 0; }
+    to { width: var(--target-width); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 48px 0; position: relative; z-index: 1;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(124,106,247,0.07); border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;
+  }
+  .highlight-box p { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .highlight-box strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .topics-grid { grid-template-columns: 1fr 1fr; }
+    .skill-name { min-width: 120px; }
+    .skill-level { min-width: 60px; }
+    .header-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow-1"></div>
+<div class="glow-2"></div>
+
+<header>
+  <div class="eyebrow">Complete Career Roadmap 2026</div>
+  <h1><span class="py">Python</span> <span class="x">×</span> <span class="ai">AI</span><br>From Zero to Hired</h1>
+  <p class="subtitle">A structured, no-fluff path to mastering Python and landing an AI career — including every free Anthropic Academy course worth your time.</p>
+  <div class="header-stats">
+    <div class="stat">
+      <span class="stat-num" style="color:var(--py)">12–18</span>
+      <span class="stat-label">Months Total</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:var(--ai)">6</span>
+      <span class="stat-label">Learning Phases</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:var(--anthropic)">13</span>
+      <span class="stat-label">Free Certifications</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:var(--accent3)">∞</span>
+      <span class="stat-label">Career Paths</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <button class="tab active" onclick="showPanel('roadmap', this)">🗺 Roadmap</button>
+  <button class="tab" onclick="showPanel('anthropic', this)">🤖 Anthropic Courses</button>
+  <button class="tab" onclick="showPanel('skills', this)">📊 Skills Matrix</button>
+  <button class="tab" onclick="showPanel('careers', this)">💼 Career Paths</button>
+</div>
+
+<!-- ═══════════════════ ROADMAP PANEL ═══════════════════ -->
+<div class="panel active" id="panel-roadmap">
+  <div class="container">
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker">
+      <div class="progress-header">
+        <div class="progress-title">📍 Your Learning Journey</div>
+        <div class="total-progress" id="total-pct">0 / 6 phases</div>
+      </div>
+      <div class="phases-progress">
+        <div class="prog-item">
+          <div class="prog-label">Phase 1 — Foundations</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p1bar" style="width:0%; background:var(--py)"></div></div>
+          <div class="prog-pct" id="p1pct">0%</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">Phase 2 — Intermediate</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p2bar" style="width:0%; background:var(--accent)"></div></div>
+          <div class="prog-pct" id="p2pct">0%</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">Phase 3 — Data & ML</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p3bar" style="width:0%; background:var(--ai)"></div></div>
+          <div class="prog-pct" id="p3pct">0%</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">Phase 4 — AI & LLMs</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p4bar" style="width:0%; background:var(--anthropic)"></div></div>
+          <div class="prog-pct" id="p4pct">0%</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">Phase 5 — Specialization</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p5bar" style="width:0%; background:var(--accent2)"></div></div>
+          <div class="prog-pct" id="p5pct">0%</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">Phase 6 — Launch</div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="p6bar" style="width:0%; background:var(--accent3)"></div></div>
+          <div class="prog-pct" id="p6pct">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASES -->
+    <div class="phases" id="phases-container">
+
+      <!-- PHASE 1 -->
+      <div class="phase open" id="phase1">
+        <div class="phase-header" onclick="togglePhase('phase1')">
+          <span class="phase-num">01</span>
+          <span class="phase-dot" style="background:var(--py)"></span>
+          <span class="phase-name">Python Foundations</span>
+          <span class="phase-duration">2–3 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Start here. No shortcuts. This is the bedrock of everything that comes after.</p>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Variables & data types</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Conditionals & loops</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Functions & scope</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Lists, dicts, sets, tuples</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>String manipulation</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>File I/O</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Error handling (try/except)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>List comprehensions</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Modules & imports</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--py)"></span>Basic OOP (classes)</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: Build a CLI todo app or a number-guessing game.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ Python.org docs</span>
+              <span class="resource-chip free">✦ freeCodeCamp Python</span>
+              <span class="resource-chip free">✦ Automate the Boring Stuff (free)</span>
+              <span class="resource-chip paid">↗ CS50P (HarvardX)</span>
+              <span class="resource-chip free">✦ Exercism.io</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-connector"><span class="connector-line"></span><span>▾</span><span class="connector-line"></span></div>
+
+      <!-- PHASE 2 -->
+      <div class="phase" id="phase2">
+        <div class="phase-header" onclick="togglePhase('phase2')">
+          <span class="phase-num">02</span>
+          <span class="phase-dot" style="background:var(--accent)"></span>
+          <span class="phase-name">Intermediate Python</span>
+          <span class="phase-duration">2–3 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Level up your Python to write code that professionals actually write.</p>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>OOP deep dive & inheritance</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Decorators & closures</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Generators & iterators</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Context managers</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Async / await</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Virtual environments & pip</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Git & GitHub basics</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Unit testing (pytest)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>Type hints & mypy</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent)"></span>REST APIs with requests</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: Build a weather dashboard or web scraper with a proper OOP structure.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ Real Python (free articles)</span>
+              <span class="resource-chip free">✦ Python Cookbook (3rd Ed)</span>
+              <span class="resource-chip paid">↗ Fluent Python (O'Reilly)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-connector"><span class="connector-line"></span><span>▾</span><span class="connector-line"></span></div>
+
+      <!-- PHASE 3 -->
+      <div class="phase" id="phase3">
+        <div class="phase-header" onclick="togglePhase('phase3')">
+          <span class="phase-num">03</span>
+          <span class="phase-dot" style="background:var(--ai)"></span>
+          <span class="phase-name">Data Science & Machine Learning</span>
+          <span class="phase-duration">3–4 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">The core toolchain of every AI/ML engineer. Essential before touching LLMs.</p>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>NumPy & array ops</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Pandas data wrangling</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Matplotlib & Seaborn</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Statistics & probability</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Scikit-learn ML basics</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Supervised & unsupervised learning</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Model evaluation & tuning</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Jupyter notebooks</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Linear algebra fundamentals</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--ai)"></span>Deep learning intro (PyTorch)</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: Train a classifier on a real dataset (Kaggle), publish notebook on GitHub.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ fast.ai (free & world-class)</span>
+              <span class="resource-chip free">✦ Kaggle Learn</span>
+              <span class="resource-chip free">✦ 3Blue1Brown Neural Nets</span>
+              <span class="resource-chip paid">↗ Hands-On ML (Aurélien Géron)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-connector"><span class="connector-line"></span><span>▾</span><span class="connector-line"></span></div>
+
+      <!-- PHASE 4 -->
+      <div class="phase" id="phase4">
+        <div class="phase-header" onclick="togglePhase('phase4')">
+          <span class="phase-num">04</span>
+          <span class="phase-dot" style="background:var(--anthropic)"></span>
+          <span class="phase-name">AI Engineering & LLMs</span>
+          <span class="phase-duration">2–3 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <div class="highlight-box">
+              <p>⚡ <strong>This is the hot zone.</strong> Companies are hiring AI engineers faster than any other role. Phase 4 is where Anthropic Academy becomes essential — their courses are built specifically for this layer.</p>
+            </div>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Prompt engineering</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Claude & OpenAI APIs</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>RAG (Retrieval-Augmented Gen)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Embeddings & vector DBs</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>LangChain / LlamaIndex</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Tool use & function calling</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>AI agent architectures</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Model Context Protocol (MCP)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Evals & output quality</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--anthropic)"></span>Streaming & async APIs</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: Ship a Claude-powered app with RAG. Deploy to Vercel or Railway.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ Anthropic Academy (anthropic.skilljar.com)</span>
+              <span class="resource-chip free">✦ Anthropic GitHub Courses</span>
+              <span class="resource-chip free">✦ DeepLearning.AI short courses</span>
+              <span class="resource-chip free">✦ LangChain docs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-connector"><span class="connector-line"></span><span>▾</span><span class="connector-line"></span></div>
+
+      <!-- PHASE 5 -->
+      <div class="phase" id="phase5">
+        <div class="phase-header" onclick="togglePhase('phase5')">
+          <span class="phase-num">05</span>
+          <span class="phase-dot" style="background:var(--accent2)"></span>
+          <span class="phase-name">Specialization & Systems</span>
+          <span class="phase-duration">2–3 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Pick a lane and go deep. Generalists don't get hired; specialists with generalist foundations do.</p>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>FastAPI for ML backends</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>Docker & containers</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>AWS Bedrock / GCP Vertex</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>CI/CD pipelines</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>Fine-tuning LLMs</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>Monitoring & observability</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>SQL & database design</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent2)"></span>System design basics</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: Deploy a production-grade AI API on cloud with monitoring.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ AWS Bedrock + Claude (Anthropic Academy)</span>
+              <span class="resource-chip free">✦ FastAPI docs</span>
+              <span class="resource-chip free">✦ Docker Getting Started</span>
+              <span class="resource-chip paid">↗ System Design Interview (Alex Xu)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-connector"><span class="connector-line"></span><span>▾</span><span class="connector-line"></span></div>
+
+      <!-- PHASE 6 -->
+      <div class="phase" id="phase6">
+        <div class="phase-header" onclick="togglePhase('phase6')">
+          <span class="phase-num">06</span>
+          <span class="phase-dot" style="background:var(--accent3)"></span>
+          <span class="phase-name">Portfolio & Job Launch</span>
+          <span class="phase-duration">1–2 months</span>
+          <span class="phase-chevron">▾</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Execution, not more learning. Build visible proof of work and get in front of hiring managers.</p>
+            <div class="topics-grid">
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>3–5 portfolio projects</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>GitHub profile optimization</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>LinkedIn + personal site</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>Technical blog (2–3 posts)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>Open source contributions</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>LeetCode (Easy + Medium)</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>Mock interviews</div>
+              <div class="topic-tag"><span class="topic-dot" style="background:var(--accent3)"></span>Networking & cold outreach</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:8px;">🎯 Milestone: 50 applications sent, 10 recruiter conversations, 3 technical rounds.</p>
+            <div class="resources-row">
+              <span class="resource-chip free">✦ Naukri / LinkedIn Jobs</span>
+              <span class="resource-chip free">✦ AngelList / Wellfound</span>
+              <span class="resource-chip free">✦ NeetCode (DSA)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phases -->
+  </div>
+</div>
+
+<!-- ═══════════════════ ANTHROPIC COURSES PANEL ═══════════════════ -->
+<div class="panel" id="panel-anthropic">
+  <div class="container">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(249,115,22,0.12);color:var(--anthropic)">🎓</div>
+        <div>
+          <div class="section-title">Anthropic Academy</div>
+          <div class="section-sub">13 free courses · Certificates included · anthropic.skilljar.com</div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-bottom:28px">
+        <p><strong>Which course is the real deal?</strong> For a Python + AI career path, the standout courses are <strong>Building with the Claude API</strong> (8+ hrs, covers system prompts, tool use, architecture — the most complete developer course) and <strong>Introduction to MCP</strong> (the open standard that's becoming the backbone of AI integrations). Start with those two.</p>
+      </div>
+
+      <div class="courses-grid">
+
+        <div class="course-card featured">
+          <div class="featured-badge">⭐ Best for Developers</div>
+          <div class="course-icon">⚙️</div>
+          <div class="course-name">Building with the Claude API</div>
+          <div class="course-desc">8+ hours of structured content covering system prompts, tool use, context windows, and architecture patterns for real AI products. The most complete developer course Anthropic offers.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Developer</span>
+          </div>
+        </div>
+
+        <div class="course-card featured">
+          <div class="featured-badge">⭐ Industry Standard</div>
+          <div class="course-icon">🔌</div>
+          <div class="course-name">Introduction to Model Context Protocol (MCP)</div>
+          <div class="course-desc">Learn to build MCP servers and clients in Python. MCP is becoming the standard for connecting AI models to databases, APIs, and external tools. This knowledge is already on job descriptions.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Developer</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">🚀</div>
+          <div class="course-name">Advanced MCP Implementation</div>
+          <div class="course-desc">Production MCP patterns — sampling, notifications, file system access, transport mechanisms. For building real-world MCP integrations beyond the basics.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Advanced</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">💻</div>
+          <div class="course-name">Claude Code in Action</div>
+          <div class="course-desc">Use Claude Code to accelerate real development workflows. Covers AI-powered coding, debugging, and automated programming tasks — not toy examples.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Developer</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">🧠</div>
+          <div class="course-name">AI Fluency (4D Framework)</div>
+          <div class="course-desc">The flagship non-developer course. Teaches a structured framework for designing prompts, evaluating outputs critically, and collaborating with AI responsibly. Best for everyone.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge">Beginner</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">☁️</div>
+          <div class="course-name">Claude on AWS Bedrock</div>
+          <div class="course-desc">Full spectrum of working with Anthropic models via AWS. Covers cloud deployment, security, and production patterns. Pairs with the API course for a complete cloud-to-code path.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Cloud</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">🌐</div>
+          <div class="course-name">Claude on Google Vertex AI</div>
+          <div class="course-desc">Full spectrum of Claude via Google Cloud's Vertex AI. Ideal if your target company uses GCP. Complements the Bedrock course for a multi-cloud portfolio.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Cloud</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">🤖</div>
+          <div class="course-name">Introduction to Agent Skills</div>
+          <div class="course-desc">Build, configure, and share Skills in Claude Code. Covers reusable markdown instructions and team distribution patterns for agentic workflows.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge orange">Certificate</span>
+            <span class="badge purple">Developer</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-icon">📚</div>
+          <div class="course-name">Open-Source GitHub Courses</div>
+          <div class="course-desc">Jupyter notebook courses: API Fundamentals, Prompt Engineering Tutorial, Real World Prompting, Prompt Evaluations, and Tool Use. More technical, run locally.</div>
+          <div class="course-meta">
+            <span class="badge green">Free</span>
+            <span class="badge">Open Source</span>
+            <span class="badge purple">Hands-on</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:24px;padding:18px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:14px">
+        <p style="font-size:13px;color:var(--muted)">🔗 Access all courses free at <strong style="color:var(--accent)">anthropic.skilljar.com</strong> — only an email required, no Anthropic account needed.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════ SKILLS PANEL ═══════════════════ -->
+<div class="panel" id="panel-skills">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(59,157,248,0.12);color:var(--py)">📊</div>
+        <div>
+          <div class="section-title">Skills Matrix</div>
+          <div class="section-sub">What to know by the time you're job-ready</div>
+        </div>
+      </div>
+
+      <div class="skills-matrix">
+        <div class="skill-row">
+          <span class="skill-name">Python Core</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%;background:var(--py)"></div></div>
+          <span class="skill-level" style="color:var(--py)">Expert</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Data Analysis (Pandas/NumPy)</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%;background:var(--ai)"></div></div>
+          <span class="skill-level" style="color:var(--ai)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Machine Learning (sklearn)</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%;background:var(--ai)"></div></div>
+          <span class="skill-level" style="color:var(--ai)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Deep Learning (PyTorch)</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:55%;background:var(--accent)"></div></div>
+          <span class="skill-level" style="color:var(--accent)">Working</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">LLM APIs (Claude, OpenAI)</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%;background:var(--anthropic)"></div></div>
+          <span class="skill-level" style="color:var(--anthropic)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Prompt Engineering</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%;background:var(--anthropic)"></div></div>
+          <span class="skill-level" style="color:var(--anthropic)">Expert</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">RAG & Vector DBs</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%;background:var(--accent2)"></div></div>
+          <span class="skill-level" style="color:var(--accent2)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">MCP / Agent Architecture</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%;background:var(--accent2)"></div></div>
+          <span class="skill-level" style="color:var(--accent2)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">FastAPI / REST APIs</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%;background:var(--accent)"></div></div>
+          <span class="skill-level" style="color:var(--accent)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Git & Version Control</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%;background:var(--accent3)"></div></div>
+          <span class="skill-level" style="color:var(--accent3)">Proficient</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Docker & Cloud (AWS/GCP)</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%;background:var(--accent3)"></div></div>
+          <span class="skill-level" style="color:var(--accent3)">Working</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">SQL & Databases</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%;background:var(--muted)"></div></div>
+          <span class="skill-level" style="color:var(--muted)">Proficient</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CAREERS PANEL ═══════════════════ -->
+<div class="panel" id="panel-careers">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(106,247,196,0.12);color:var(--accent3)">💼</div>
+        <div>
+          <div class="section-title">Career Paths</div>
+          <div class="section-sub">Where this roadmap takes you — roles, salaries (India market), and what to focus on</div>
+        </div>
+      </div>
+
+      <div class="jobs-grid">
+        <div class="job-card">
+          <div class="job-title">AI/ML Engineer</div>
+          <div class="job-salary">₹12–40 LPA (fresher–mid)</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Build and deploy ML models at scale. Most in-demand role in tech right now.</p>
+          <div class="job-tags">
+            <span class="job-tag">Python</span><span class="job-tag">PyTorch</span><span class="job-tag">MLOps</span><span class="job-tag">Cloud</span>
+          </div>
+        </div>
+
+        <div class="job-card" style="border-color:rgba(249,115,22,0.3)">
+          <div class="job-title">AI Application Developer</div>
+          <div class="job-salary">₹10–35 LPA</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Build products powered by LLMs. Hottest new role — companies are hiring rapidly.</p>
+          <div class="job-tags">
+            <span class="job-tag">LLM APIs</span><span class="job-tag">RAG</span><span class="job-tag">FastAPI</span><span class="job-tag">MCP</span>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Data Scientist</div>
+          <div class="job-salary">₹8–30 LPA</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Analyze data, build models, generate business insights. Mature, well-defined track.</p>
+          <div class="job-tags">
+            <span class="job-tag">Pandas</span><span class="job-tag">Statistics</span><span class="job-tag">Visualization</span><span class="job-tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Prompt Engineer</div>
+          <div class="job-salary">₹8–25 LPA</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Design, test, and optimize prompts for AI products. Growing role in product-led AI companies.</p>
+          <div class="job-tags">
+            <span class="job-tag">Prompting</span><span class="job-tag">Evals</span><span class="job-tag">LLMs</span>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">MLOps Engineer</div>
+          <div class="job-salary">₹14–45 LPA</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Deploy, monitor, and scale ML systems in production. Niche, high-value, lower competition.</p>
+          <div class="job-tags">
+            <span class="job-tag">Docker</span><span class="job-tag">Kubernetes</span><span class="job-tag">CI/CD</span><span class="job-tag">AWS</span>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">AI Product Manager</div>
+          <div class="job-salary">₹18–60 LPA</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Bridge between AI engineering and business. Requires some technical foundation + PM instincts.</p>
+          <div class="job-tags">
+            <span class="job-tag">AI Fluency</span><span class="job-tag">Strategy</span><span class="job-tag">APIs</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;padding:20px 24px;background:var(--bg2);border:1px solid rgba(106,247,196,0.2);border-radius:14px">
+        <p style="font-size:14px;color:var(--text);line-height:1.7">
+          💡 <strong style="color:var(--accent3)">Career advice:</strong> The AI Application Developer + MCP/Agent skills combo is the highest-leverage path right now in India. Companies like Infosys, TCS, Wipro, Flipkart, Meesho, PhonePe, and 1000+ AI-first startups are actively hiring. Your Anthropic certifications in Claude API + MCP are directly verifiable and specific — they stand out on a resume.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-text">Built for Python × AI learners in India · 2026 &nbsp;|&nbsp; Start at <a href="https://anthropic.skilljar.com" target="_blank">anthropic.skilljar.com</a></p>
+</footer>
+
+<script>
+  function showPanel(name, tab) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    tab.classList.add('active');
+  }
+
+  function togglePhase(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
